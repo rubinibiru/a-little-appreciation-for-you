@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Little Appreciation for You ♡</title>
+<meta name="claude:search" content="An interactive personal appreciation letter website. A visitor knocks on a pink door, types their name, and scrolls through a heartfelt thank-you letter with fading paragraphs, floating flowers and sparkles. Soft strawberry pink and matcha green scrapbook style. Similar to a digital greeting card or love letter page.">
+
+<meta name="description" content="A little digital letter of appreciation, with love from Ann.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Nunito:wght@400;600&family=Caveat:wght@500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============ 1. DESIGN TOKENS (edit colors & fonts here) ============ */
+:root {
+  --pink-milk: #F8DCE5;
+  --pink: #E9AFC2;
+  --matcha-cream: #DDE8C5;
+  --matcha: #A8B987;
+  --cream: #FFF9F2;
+  --text: #51483F;
+  --pink-deep: #C97A97;      /* darker pink for accessible accents */
+  --matcha-deep: #6F8250;    /* darker matcha for accessible accents */
+
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --sans: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hand: "Caveat", "Bradley Hand", cursive;
+  --jp: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+  --radius: 22px;
+  --shadow: 0 10px 30px rgba(201,122,151,.18);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--text); font-family: var(--sans);
+  font-size: 1.08rem; line-height: 1.85; -webkit-font-smoothing: antialiased;
+  background-color: var(--cream);
+  /* soft paper texture: tiny dots + gentle color washes */
+  background-image:
+    radial-gradient(circle at 12% 8%, var(--pink-milk) 0, transparent 38%),
+    radial-gradient(circle at 92% 30%, var(--matcha-cream) 0, transparent 34%),
+    radial-gradient(rgba(81,72,63,.06) 1px, transparent 1.2px);
+  background-size: auto, auto, 22px 22px;
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+.hidden { display: none !important; }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+:focus-visible { outline: 3px solid var(--pink-deep); outline-offset: 3px; border-radius: 8px; }
+
+/* ============ 2. DECORATIONS (flowers, sparkles) ============ */
+.floaters { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.floater { position: absolute; opacity: .55; animation: drift 14s ease-in-out infinite; }
+@keyframes drift {
+  0%,100% { transform: translateY(0) rotate(var(--r,0deg)); }
+  50%     { transform: translateY(-18px) rotate(calc(var(--r,0deg) + 8deg)); }
+}
+.sparkle {
+  position: fixed; z-index: 1; pointer-events: none; color: var(--pink-deep);
+  font-size: var(--s, 18px); animation: twinkle 2.6s ease-out forwards;
+}
+@keyframes twinkle {
+  0% { opacity: 0; transform: scale(.2) rotate(0); }
+  35% { opacity: .85; transform: scale(1) rotate(25deg); }
+  100% { opacity: 0; transform: scale(.4) rotate(70deg) translateY(-14px); }
+}
+
+/* ============ 3. PAGE ONE: THE DOOR ============ */
+#welcome {
+  position: relative; z-index: 2; min-height: 100vh; min-height: 100dvh;
+  display: grid; place-items: center; padding: 24px;
+  transition: opacity .9s ease, transform .9s ease;
+}
+#welcome.leaving { opacity: 0; transform: scale(1.06); pointer-events: none; }
+.door-scene { perspective: 1100px; width: min(92vw, 420px); }
+.door {
+  position: relative; text-align: center; padding: 44px 28px 36px;
+  background: linear-gradient(160deg, #fff 0%, var(--pink-milk) 140%);
+  border: 2px solid var(--pink); border-radius: 160px 160px var(--radius) var(--radius);
+  box-shadow: var(--shadow), inset 0 0 0 8px var(--cream), inset 0 0 0 9px var(--pink);
+  transform-origin: left center; transition: transform 1.1s cubic-bezier(.6,.05,.3,1);
+}
+.door.knock { animation: knock .6s ease 1.2s 1; }
+@keyframes knock { 0%,100%{transform:rotate(0)} 20%{transform:rotate(-1.6deg)} 40%{transform:rotate(1.4deg)} 60%{transform:rotate(-1deg)} 80%{transform:rotate(.6deg)} }
+.door.open { transform: rotateY(-78deg); }
+.door .knock-text { font-family: var(--hand); font-size: 2rem; color: var(--pink-deep); margin: 8px 0 0; line-height: 1.2; }
+.door h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.7rem, 7vw, 2.2rem); line-height: 1.25; margin: 10px 0 6px; }
+.door .who { font-family: var(--serif); font-style: italic; color: var(--matcha-deep); font-size: 1.25rem; margin: 0 0 22px; }
+.door input {
+  width: 100%; font: inherit; text-align: center; color: var(--text);
+  padding: 14px 18px; border-radius: 999px; background: var(--cream);
+  border: 2px solid var(--matcha); transition: border-color .2s, box-shadow .2s;
+}
+.door input::placeholder { color: #9a8f84; }
+.door input:focus { outline: none; border-color: var(--pink-deep); box-shadow: 0 0 0 4px var(--pink-milk); }
+.door input.shake { animation: shake .45s; border-color: var(--pink-deep); }
+@keyframes shake { 20%,60%{transform:translateX(-6px)} 40%,80%{transform:translateX(6px)} }
+.btn {
+  margin-top: 16px; font: 600 1.05rem var(--sans); color: #fff; cursor: pointer;
+  background: var(--pink-deep); border: 0; border-radius: 999px; padding: 14px 34px;
+  box-shadow: 0 6px 16px rgba(201,122,151,.35); transition: transform .2s, box-shadow .2s, background .2s;
+}
+.btn:hover { transform: translateY(-2px); background: #b96886; }
+.btn:active { transform: translateY(0); }
+.hint { min-height: 1.7em; margin: 12px 0 0; font-family: var(--hand); font-size: 1.35rem; color: var(--pink-deep); line-height: 1.3; }
+.knob { position: absolute; right: 22px; top: 62%; width: 14px; height: 14px; border-radius: 50%; background: var(--matcha); box-shadow: inset -2px -2px 0 rgba(0,0,0,.12); }
+
+/* ============ 4. PAGE TWO: THE LETTER ============ */
+#letter-page { position: relative; z-index: 2; opacity: 0; transition: opacity 1.2s ease; }
+#letter-page.show { opacity: 1; }
+.sheet {
+  max-width: 640px; margin: 0 auto; padding: 72px 26px 40px;
+}
+.greeting { text-align: center; min-height: 70vh; min-height: 70dvh; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.greeting h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.1rem, 9vw, 3.2rem); line-height: 1.2; margin: 0 0 10px; overflow-wrap: anywhere; }
+.greeting h2 span { color: var(--pink-deep); font-style: italic; }
+.greeting p { font-family: var(--hand); font-size: 1.9rem; color: var(--matcha-deep); margin: 0; }
+.scroll-cue { margin-top: 38px; color: var(--pink-deep); animation: bob 2.4s ease-in-out infinite; font-size: 1.4rem; }
+@keyframes bob { 50% { transform: translateY(8px); } }
+
+/* the letter paper */
+.paper {
+  position: relative; background: rgba(255,255,255,.72);
+  border: 1.5px dashed var(--pink); border-radius: var(--radius);
+  padding: clamp(28px, 7vw, 54px) clamp(22px, 6vw, 46px); box-shadow: var(--shadow);
+}
+.paper::before { /* washi tape */
+  content: ""; position: absolute; top: -14px; left: 50%; width: 110px; height: 28px; transform: translateX(-50%) rotate(-2deg);
+  background: repeating-linear-gradient(90deg, var(--matcha-cream) 0 12px, #eef4de 12px 24px); opacity: .95; border-radius: 4px;
+}
+.paper p { margin: 0 0 1.9em; }
+.paper p.salutation { font-family: var(--serif); font-size: 1.1rem; }
+.id { font-style: italic; color: var(--matcha-deep); }
+
+/* special highlights */
+.jp-line { font-family: var(--jp); }
+.jp-line .arigato {
+  display: inline-block; font-size: 1.12em; font-weight: 700; color: var(--matcha-deep);
+  background: linear-gradient(transparent 58%, var(--matcha-cream) 58%); padding: 0 .25em; border-radius: 4px;
+}
+.fighter {
+  font-family: var(--hand); font-weight: 700; font-size: 1.45em; color: var(--pink-deep);
+  background: linear-gradient(transparent 55%, var(--pink-milk) 55%); padding: 0 .3em; border-radius: 6px;
+  white-space: nowrap; display: inline-block; transform: rotate(-2deg);
+}
+.centerpiece { /* the emotional heart of the letter */
+  display: block; text-align: center; margin: .9em -4px .4em; padding: 1.1em .6em;
+  font-family: var(--serif); font-style: italic; font-size: clamp(1.45rem, 6.2vw, 2rem); line-height: 1.45; color: var(--pink-deep);
+  background: radial-gradient(ellipse at center, var(--pink-milk) 0, rgba(248,220,229,0) 72%);
+  border-radius: 40px; position: relative;
+}
+.centerpiece::before, .centerpiece::after { content: "✿"; display: block; font-style: normal; color: var(--matcha); font-size: 1.1rem; }
+.centerpiece::before { margin-bottom: .3em; } .centerpiece::after { margin-top: .3em; }
+
+/* scroll reveal (Intersection Observer adds .in) */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity 1s ease, transform 1s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ============ 5. CLOSING ============ */
+.closing { text-align: center; padding: 64px 0 40px; }
+.closing .big-jp { font-family: var(--jp); font-weight: 700; font-size: clamp(2rem, 9vw, 3rem); color: var(--matcha-deep); margin: 0 0 18px; line-height: 1.3; }
+.closing .with { font-family: var(--serif); font-style: italic; font-size: 1.3rem; margin: 0; }
+.closing .sign { font-family: var(--hand); font-weight: 700; font-size: 3rem; color: var(--pink-deep); margin: 0 0 18px; line-height: 1.2; }
+.closing svg { width: 170px; height: auto; }
+.footer-note { text-align: center; font-family: var(--hand); font-size: 1.4rem; color: var(--matcha-deep); padding-bottom: 60px; margin: 0; }
+
+/* ============ 6. MOTION PREFERENCES ============ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: .01s !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+
+<body>
+<!-- Shared SVG shapes: a pink flower and a matcha leaf, reused with <use> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="flower" viewBox="0 0 60 60">
+      <g fill="#E9AFC2" stroke="#C97A97" stroke-width="1.2">
+        <circle cx="30" cy="13" r="10"/><circle cx="47" cy="25" r="10"/><circle cx="41" cy="44" r="10"/>
+        <circle cx="19" cy="44" r="10"/><circle cx="13" cy="25" r="10"/>
+      </g>
+      <circle cx="30" cy="31" r="7" fill="#FFF9F2" stroke="#A8B987" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="leaf" viewBox="0 0 40 60">
+      <path d="M20 2 C42 20 40 46 20 58 C0 46 -2 20 20 2Z" fill="#A8B987" stroke="#6F8250" stroke-width="1.2"/>
+      <path d="M20 8 V54" stroke="#DDE8C5" stroke-width="1.6" fill="none"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- Floating decorations (positions are easy to tweak) -->
+<div class="floaters" aria-hidden="true">
+  <svg class="floater" style="left:6%;top:12%;width:54px;--r:-10deg"><use href="#flower"/></svg>
+  <svg class="floater" style="right:8%;top:20%;width:36px;height:54px;animation-delay:-4s;--r:20deg"><use href="#leaf"/></svg>
+  <svg class="floater" style="left:14%;top:64%;width:34px;height:50px;animation-delay:-7s;--r:-25deg"><use href="#leaf"/></svg>
+  <svg class="floater" style="right:10%;top:72%;width:62px;animation-delay:-2s;--r:12deg"><use href="#flower"/></svg>
+  <svg class="floater" style="left:46%;top:88%;width:40px;animation-delay:-9s;--r:0deg"><use href="#flower"/></svg>
+</div>
+
+<!-- ============ PAGE ONE: WELCOME ============ -->
+<main id="welcome">
+  <div class="door-scene">
+    <div class="door" id="door">
+      <span class="knob" aria-hidden="true"></span>
+      <svg width="46" viewBox="0 0 60 60" aria-hidden="true"><use href="#flower"/></svg>
+      <p class="knock-text">Knock knock!</p>
+      <h1>Hellooo, Anyaaak's friend!</h1>
+      <p class="who">Who's there?</p>
+
+      <form id="nameForm" novalidate>
+        <label for="visitorName" class="sr-only">Your name</label>
+        <input id="visitorName" name="name" type="text" maxlength="30" autocomplete="given-name"
+               placeholder="Text your name here..." aria-describedby="hint">
+        <button type="submit" class="btn">Let me in ♡</button>
+        <p id="hint" class="hint" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</main>
+
+<!-- ============ PAGE TWO: THE LETTER ============ -->
+<div id="letter-page" class="hidden">
+  <div class="sheet">
+    <header class="greeting">
+      <h2>Halooo, <span id="nameSlot">friend</span>!</h2>
+      <p>It's almost the end of 2026!</p>
+      <div class="scroll-cue" aria-hidden="true">⌄</div>
+    </header>
+
+    <article class="paper" aria-label="A letter of appreciation">
+      <!-- Letter text is kept EXACTLY as written. Edit carefully. -->
+      <p class="reveal">I realized that I met a lot of the kindest people in this year. So I wanna give a little appreciation to the people who have accompanied me throughout 2026 so far.</p>
+
+      <p class="reveal jp-line">In Japanese, there's a beautiful sentence: <span class="arigato">心からありがとう</span> (Kokoro kara arigatō). It means 'thank you from the bottom of my heart.'</p>
+
+      <p class="reveal">And that's exactly what I wanna say to you.</p>
+
+      <p class="reveal">Thank you for existing in this world. I hope Allah always gives you kindness, happiness, and all the good things you've been praying for.</p>
+
+      <p class="reveal">And for all the things you're still struggling with, or the things you can't tell everyone, I hope the world will always treat you gently. <span class="id">Semoga selalu ada jalan di antara harapan-harapanmu.</span></p>
+
+      <p class="reveal">Thank you for every little battle you've been through, especially the ones you never told anyone about. <span class="id">Terima kasih untuk semua perjuanganmu yang mungkin nggak pernah diketahui orang lain,</span> <span class="fighter">my fellow fighter!</span></p>
+
+      <p class="reveal">I can't promise that things will always be easy from now on, but <span class="centerpiece">semoga tumbuh bunga di sela-sela retakmu.</span></p>
+
+      <p class="reveal">And remember, I'm still here as your friend, in this beautiful friendship of ours. So, don't hesitate to share your stories with me, okay?</p>
+    </article>
+
+    <!-- ============ CLOSING ============ -->
+    <section class="closing reveal" aria-label="Closing">
+      <p class="big-jp">心からありがとう!</p>
+      <p class="with">With love,</p>
+      <p class="sign">Ann ♡</p>
+      <!-- bouquet: pink flowers + matcha leaves -->
+      <svg viewBox="0 0 170 120" role="img" aria-label="A small bouquet of pink flowers and matcha leaves">
+        <g transform="translate(85 108)">
+          <use href="#leaf" x="-70" y="-62" width="32" height="48" transform="rotate(-50 -54 -38)"/>
+          <use href="#leaf" x="38" y="-62" width="32" height="48" transform="rotate(50 54 -38)"/>
+          <use href="#leaf" x="-16" y="-78" width="32" height="48"/>
+          <use href="#flower" x="-62" y="-92" width="44" height="44"/>
+          <use href="#flower" x="18" y="-92" width="44" height="44"/>
+          <use href="#flower" x="-26" y="-104" width="52" height="52"/>
+        </g>
+      </svg>
+    </section>
+    <p class="footer-note">A little bit of pink, a little bit of matcha, and a whole lot of appreciation. 💗🍵</p>
+  </div>
+</div>
+
+<script>
+/* ============ JAVASCRIPT ============ */
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const form = $("nameForm"), input = $("visitorName"), hint = $("hint");
+  const door = $("door"), welcome = $("welcome"), letter = $("letter-page"), slot = $("nameSlot");
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Playful validation messages (edit freely)
+  const nudges = [
+    "Psst... the door can't open without a name ♡",
+    "Don't be shy, tell me who's knocking!",
+    "Hmm, who's there? I need a name first 🍓"
+  ];
+  let nudgeIndex = 0;
+
+  /* Save the name temporarily (sessionStorage; fails gracefully if blocked) */
+  const saveName = (n) => { try { sessionStorage.setItem("visitorName", n); } catch (e) {} };
+  const loadName = () => { try { return sessionStorage.getItem("visitorName"); } catch (e) { return null; } };
+
+  /* Add a knock animation shortly after load */
+  door.classList.add("knock");
+
+  /* Submit: validate, save, open the door, then reveal the letter */
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = input.value.trim();
+    if (!name) {
+      hint.textContent = nudges[nudgeIndex++ % nudges.length];
+      input.classList.remove("shake"); void input.offsetWidth; input.classList.add("shake");
+      input.focus();
+      return;
+    }
+    saveName(name);
+    enterLetter(name);
+  });
+
+  function enterLetter(name) {
+    slot.textContent = name;            // textContent keeps user input safe
+    document.title = `For you, ${name} ♡`;
+    const delay = reduceMotion ? 0 : 1000;
+    door.classList.add("open");
+    setTimeout(() => welcome.classList.add("leaving"), delay * 0.55);
+    setTimeout(() => {
+      welcome.classList.add("hidden");
+      letter.classList.remove("hidden");
+      window.scrollTo(0, 0);
+      requestAnimationFrame(() => letter.classList.add("show"));
+      startReveal();
+      startSparkles();
+    }, delay * 1.6);
+  }
+
+  /* Scroll-triggered fade-in using Intersection Observer */
+  function startReveal() {
+    const items = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) { items.forEach(i => i.classList.add("in")); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.18, rootMargin: "0px 0px -6% 0px" });
+    items.forEach(i => io.observe(i));
+  }
+
+  /* Occasional little sparkles */
+  function startSparkles() {
+    if (reduceMotion) return;
+    const glyphs = ["✦", "✧", "★", "♡"];
+    setInterval(() => {
+      if (document.hidden) return;
+      const s = document.createElement("span");
+      s.className = "sparkle"; s.setAttribute("aria-hidden", "true");
+      s.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+      s.style.left = (5 + Math.random() * 90) + "vw";
+      s.style.top = (8 + Math.random() * 80) + "vh";
+      s.style.setProperty("--s", (12 + Math.random() * 14) + "px");
+      if (Math.random() > .5) s.style.color = "var(--matcha)";
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 2800);
+    }, 2200);
+  }
+
+  /* If a name was already saved this session, still show the knock screen
+     (it's part of the experience) but pre-fill the input. */
+  const saved = loadName();
+  if (saved) input.value = saved;
+})();
+</script>
+</body>
+</html>
